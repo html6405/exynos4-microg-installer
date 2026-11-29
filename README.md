@@ -14,9 +14,20 @@ placeholder. Runtime grants and Google registration remain user choices.
 - Install only alongside a matching Vanilla ROM with 2 GiB SYSTEM and an
   accessible, supported /data layout. Back up your device. The installer
   refuses existing microG/GApps packages or leftover package data. For fresh
-  ROM installation, flash Vanilla and then the add-on in TWRP before booting.
-  You can also install it over a compatible existing Vanilla setup that passes
+  ROM installation, flash Vanilla, boot it once to initialize Android package
+  state, then return to TWRP to install the add-on. Legacy TWRP without a crypto
+  property needs readable `/data/system/packages.xml` for its safety check;
+  before the first boot, a fresh/reset installation can correctly be refused.
+  Do not fabricate package state or bypass the check. You can also install it
+  over a compatible existing Vanilla setup that passes
   the same clean-state checks. Keep the recovery log if installation refuses.
+- For the experimental [microG with the original Play Store (Phonesky r7)](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-phonesky-r7),
+  use the same first-boot sequence if legacy TWRP reports
+  `legacy crypto proof requires readable package state` after a clean flash or
+  factory reset. A [GT-N8010 community report](https://github.com/html6405/n80xx-repartition/issues/1#issuecomment-7209853265)
+  confirmed installation, Google sign-in and a Play Store app install after
+  that sequence. Installing the ROM and add-on in the same TWRP session
+  remains unverified for this setup.
 - Download the r4 ZIP and its SHA-256 sidecar from Releases. Verify the digest
   before handing this unsigned Recovery ZIP to TWRP. The APKs inside retain
   upstream signatures. Once Android starts, open microG Settings and run
