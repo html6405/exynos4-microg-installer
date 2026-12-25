@@ -1,4 +1,16 @@
-# Exynos4 microG installer for LineageOS 23.2
+# Exynos4 microG installer
+
+## Choose a download for your Vanilla ROM
+
+- **[microG with the original Google Play Store (Phonesky Unified Preview 2)](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-phonesky-unified-preview2)** — download `Exynos4-microG-Phonesky-unified.zip`. This is the first unified Play Store preview to include **GT-N5120 (Galaxy Note 8.0 LTE) on LineageOS 23.2**. Google sign-in and app installation were tested on this model. The tested setup used bootloader N5120XXSDQC1, TWRP 3.6.0_9-0 and a 2560 MiB SYSTEM partition.
+- **[microG Services with Companion (Unified Preview)](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-companion-unified-preview)** — flash the Services ZIP and install Companion separately as a normal app. Companion is a store placeholder. This variant omits the original Play Store.
+
+Check the profile matrix in your chosen release’s source archive for the exact model, ROM, recovery and partition layout. Each variant has its own supported profiles. Back up your data, verify the download checksum and boot a fresh Vanilla installation fully once before installing the add-on in TWRP. Check available SYSTEM space in recovery. The installer does not resize partitions. Verify microG after ROM updates.
+
+## Legacy Companion r4 for LineageOS 23.2
+
+The instructions below apply only to the older r4 package.
+
 
 Optional TWRP add-on for HTML6405's Vanilla LineageOS 23.2 (Android 16, ARM32).
 It installs upstream microG Services 0.3.18.252432 and Companion as privileged
