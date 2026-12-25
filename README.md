@@ -1,11 +1,18 @@
 # Exynos4 microG installer
 
-## Choose a download for your Vanilla ROM
+## Choose your microG variant for a Vanilla ROM
 
 - **[microG with the original Google Play Store](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-unified-preview3)** — flash `Exynos4-microG-Phonesky-unified.zip`. Preview 3 adds GT-N7100 on LineageOS 21. GT-N5120 on LineageOS 23.2 was first tested with [Phonesky Preview 2](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-phonesky-unified-preview2).
 - **[microG Services with Companion](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-unified-preview3)** — flash `Exynos4-microG-Services-unified.zip` and install the separate Companion APK as a normal Android app. Companion is a placeholder for apps that check for the Play Store.
 
-Check the profile matrix in your chosen release’s source archive for the exact model, ROM, recovery and partition layout. Each variant has its own supported profiles. Back up your data, verify the download checksum and boot a fresh Vanilla installation fully once before installing the add-on in TWRP. Check available SYSTEM space in recovery. The installer does not resize partitions. Verify microG after ROM updates.
+Both recovery ZIPs include all nine models. Choose by store preference. The installer checks the model, ROM and partition layout in TWRP.
+
+| LineageOS | Models included in both ZIPs |
+| --- | --- |
+| 21 (Android 14) | GT-I9300, GT-N7100, GT-N7105 |
+| 23.2 (Android 16) | GT-N5100, GT-N5110, GT-N5120, GT-N8000, GT-N8010, GT-N8020 |
+
+Download either variant from [Unified Preview 3](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-unified-preview3). Only the GT-N7100 was retested for this preview. See the profile matrix in the matching source supplement for supported recovery versions and partition sizes. Back up your data, verify SHA256SUMS and boot Vanilla fully once before installing the add-on in TWRP. The installer does not repartition or format your device.
 
 ## GT-N7100 (Galaxy Note II 3G) on LineageOS 21
 
