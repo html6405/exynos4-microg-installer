@@ -2,10 +2,23 @@
 
 ## Choose a download for your Vanilla ROM
 
-- **[microG with the original Google Play Store (Phonesky Unified Preview 2)](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-phonesky-unified-preview2)** — download `Exynos4-microG-Phonesky-unified.zip`. This is the first unified Play Store preview to include **GT-N5120 (Galaxy Note 8.0 LTE) on LineageOS 23.2**. Google sign-in and app installation were tested on this model. The tested setup used bootloader N5120XXSDQC1, TWRP 3.6.0_9-0 and a 2560 MiB SYSTEM partition.
-- **[microG Services with Companion (Unified Preview)](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-companion-unified-preview)** — flash the Services ZIP and install Companion separately as a normal app. Companion is a store placeholder. This variant omits the original Play Store.
+- **[microG with the original Google Play Store](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-unified-preview3)** — flash `Exynos4-microG-Phonesky-unified.zip`. Preview 3 adds GT-N7100 on LineageOS 21. GT-N5120 on LineageOS 23.2 was first tested with [Phonesky Preview 2](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-phonesky-unified-preview2).
+- **[microG Services with Companion](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-unified-preview3)** — flash `Exynos4-microG-Services-unified.zip` and install the separate Companion APK as a normal Android app. Companion is a placeholder for apps that check for the Play Store.
 
 Check the profile matrix in your chosen release’s source archive for the exact model, ROM, recovery and partition layout. Each variant has its own supported profiles. Back up your data, verify the download checksum and boot a fresh Vanilla installation fully once before installing the add-on in TWRP. Check available SYSTEM space in recovery. The installer does not resize partitions. Verify microG after ROM updates.
+
+## GT-N7100 (Galaxy Note II 3G) on LineageOS 21
+
+Choose one variant from [Unified Preview 3](https://github.com/html6405/exynos4-microg-installer/releases/tag/v0.1.0-unified-preview3). The tested setup used HTML6405 LineageOS 21 build `20261225.080659`, TWRP 3.6.0_9-0 and bootloader N7100XXUFNE1. GT-N7105 uses a separate device profile.
+
+Both GT-N7100 units we checked already had a **2 GiB SYSTEM partition**. The tested LineageOS 21 ROM writes a **1.5 GiB ext4 filesystem** into that partition. No repartitioning was needed.
+
+1. Back up your data and boot Vanilla fully once. Return to TWRP.
+2. Check the physical SYSTEM partition size. If it is smaller than 2 GiB, stop. The tested profile requires exactly 2 GiB. Never flash a partition layout for another model.
+3. If the filesystem is smaller than the partition, use **Wipe → Advanced Wipe → select only System → Repair or Change File System → Resize File System**. Do not swipe to wipe or format System. On the test phone we used `resize2fs` in TWRP with SYSTEM unmounted.
+4. Check free space on the mounted SYSTEM filesystem. Allow at least **196 MiB** for Services with Companion or **278 MiB** for the Play Store variant, including the installer reserve. Flash the matching add-on. For the Services variant, install Companion separately in Android.
+
+**After a LineageOS 21 ROM update (including OTA):** The tested ROM rewrites SYSTEM and restores the smaller filesystem. Plan to repeat the resize and reflash the same microG variant. Automatic preservation is unsupported on this build. Check the target ROM's compatibility first. Reinstallation with retained microG data is unverified. If the installer rejects existing packages or data, save the recovery log and stop.
 
 ## Legacy Companion r4 for LineageOS 23.2
 
